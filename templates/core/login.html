@@ -3,7 +3,7 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Entrar — QFP</title>
+    <title>Entrar - QFP</title>
     <link rel="stylesheet" href="{% static 'css/qfp.css' %}">
 </head>
 <body class="login-page">
@@ -18,14 +18,17 @@
         <div class="alert alert-error">{{ form.non_field_errors }}</div>
         {% endif %}
         <label>E-mail
-            <input type="email" name="username" required autofocus>
+            <input type="email" name="username" required autofocus value="{{ form.username.value|default:'' }}">
         </label>
         <label>Senha
             <input type="password" name="password" required>
         </label>
         <button type="submit" class="btn-primary">Entrar</button>
     </form>
-    <div class="login-foot muted">v0.1.0 · Technocoat</div>
+    <div style="text-align:center;margin-top:12px">
+        <a href="{% url 'password_reset' %}" class="muted">Esqueci minha senha</a>
+    </div>
+    <div class="login-foot">v0.1.0 · Technocoat</div>
 </div>
 </body>
 </html>

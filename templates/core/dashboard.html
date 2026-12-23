@@ -5,7 +5,7 @@
 
 {% block content %}
 <h1 class="page-title">Visão geral</h1>
-<p class="muted">Placeholder da Fase 0 — as métricas serão ligadas na Fase 5.</p>
+<p class="muted">Métricas operacionais serão ligadas na Fase 5.</p>
 
 <div class="kpi-grid">
     {% for card in cards %}
@@ -17,17 +17,40 @@
     {% endfor %}
 </div>
 
-<div class="panel">
-    <div class="panel-header">Próximos passos</div>
-    <div class="panel-body">
-        <ul class="plain">
-            <li>Fase 1: autenticação e cadastros (Usuário, Setor, RBAC).</li>
-            <li>Fase 2: solicitações e aprovações em cadeia.</li>
-            <li>Fase 3: projetos, documentos e etapas.</li>
-            <li>Fase 4: reuniões e notificações.</li>
-            <li>Fase 5: indicadores e dashboards.</li>
-            <li>Fase 6: polimento, deploy e hardening.</li>
-        </ul>
+{% if user.is_superuser or user.eh_admin %}
+<div class="two-col">
+    <div class="panel">
+        <div class="panel-header">Administração</div>
+        <div class="panel-body">
+            <div class="kpi-mini">
+                <div>
+                    <div class="kpi-label">Setores cadastrados</div>
+                    <div class="kpi-value">{{ totais.setores }}</div>
+                </div>
+                <div>
+                    <div class="kpi-label">Usuários ativos</div>
+                    <div class="kpi-value">{{ totais.usuarios_ativos }}</div>
+                </div>
+            </div>
+            <div style="margin-top:12px">
+                <a href="{% url 'core:setor_list' %}" class="btn-ghost">Gerenciar setores</a>
+                <a href="{% url 'core:usuario_list' %}" class="btn-ghost">Gerenciar usuários</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">Próximas fases</div>
+        <div class="panel-body">
+            <ul class="plain">
+                <li>Fase 2: solicitações e aprovações em cadeia.</li>
+                <li>Fase 3: projetos, documentos e etapas.</li>
+                <li>Fase 4: reuniões e notificações.</li>
+                <li>Fase 5: indicadores e dashboards.</li>
+                <li>Fase 6: polimento, deploy e hardening.</li>
+            </ul>
+        </div>
     </div>
 </div>
+{% endif %}
 {% endblock %}

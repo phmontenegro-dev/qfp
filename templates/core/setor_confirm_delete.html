@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Excluir setor{% endblock %}
+{% block crumbs %}Administração · Setores · Excluir{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Excluir setor</h1>
+
+<div class="panel">
+    <div class="panel-header">Confirmação</div>
+    <div class="panel-body">
+        <p>Tem certeza que deseja excluir o setor <strong>{{ object.nome }}</strong>?</p>
+        {% if object.usuarios.exists %}
+        <p class="field-error">Atenção: este setor tem {{ object.usuarios.count }} usuário(s) vinculado(s). A exclusão vai falhar se algum deles ainda usar este setor.</p>
+        {% endif %}
+        <form method="post" class="form-actions">
+            {% csrf_token %}
+            <button type="submit" class="btn-danger">Confirmar exclusão</button>
+            <a href="{% url 'core:setor_list' %}" class="btn-ghost">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

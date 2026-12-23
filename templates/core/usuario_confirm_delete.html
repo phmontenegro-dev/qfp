@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Excluir usuário{% endblock %}
+{% block crumbs %}Administração · Usuários · Excluir{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Excluir usuário</h1>
+
+<div class="panel">
+    <div class="panel-header">Confirmação</div>
+    <div class="panel-body">
+        <p>Tem certeza que deseja excluir o usuário <strong>{{ object.get_full_name|default:object.email }}</strong> ({{ object.email }})?</p>
+        <p class="muted">Dica: considere desativar o usuário em vez de excluir - preserva o histórico.</p>
+        <form method="post" class="form-actions">
+            {% csrf_token %}
+            <button type="submit" class="btn-danger">Confirmar exclusão</button>
+            <a href="{% url 'core:usuario_list' %}" class="btn-ghost">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

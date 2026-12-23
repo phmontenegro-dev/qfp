@@ -1,0 +1,15 @@
+{% if is_paginated %}
+<div class="paginator">
+    <span class="paginator-info">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }} · {{ page_obj.paginator.count }} registro{{ page_obj.paginator.count|pluralize }}</span>
+    <div class="paginator-nav">
+        {% if page_obj.has_previous %}
+            <a href="?page=1{% if q %}&q={{ q }}{% endif %}{% if papel %}&papel={{ papel }}{% endif %}" class="btn-ghost">«</a>
+            <a href="?page={{ page_obj.previous_page_number }}{% if q %}&q={{ q }}{% endif %}{% if papel %}&papel={{ papel }}{% endif %}" class="btn-ghost">‹</a>
+        {% endif %}
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}{% if q %}&q={{ q }}{% endif %}{% if papel %}&papel={{ papel }}{% endif %}" class="btn-ghost">›</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}{% if q %}&q={{ q }}{% endif %}{% if papel %}&papel={{ papel }}{% endif %}" class="btn-ghost">»</a>
+        {% endif %}
+    </div>
+</div>
+{% endif %}

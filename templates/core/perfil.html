@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Meu perfil{% endblock %}
+{% block crumbs %}Meu perfil{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Meu perfil</h1>
+
+<div class="two-col">
+    <div class="panel">
+        <div class="panel-header">Dados pessoais</div>
+        <div class="panel-body">
+            <form method="post" class="qfp-form">
+                {% csrf_token %}
+                <input type="hidden" name="acao" value="dados">
+                {% for field in form %}
+                <div class="form-row">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}<div class="field-error">{{ field.errors|join:" " }}</div>{% endif %}
+                </div>
+                {% endfor %}
+                <div class="form-row">
+                    <label>Papel</label>
+                    <input type="text" value="{{ user.get_papel_display }}" disabled>
+                    <small class="help">Só um administrador pode mudar o papel.</small>
+                </div>
+                <div class="form-row">
+                    <label>Setor</label>
+                    <input type="text" value="{{ user.setor|default:'-' }}" disabled>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Atualizar dados</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">Trocar senha</div>
+        <div class="panel-body">
+            <form method="post" class="qfp-form">
+                {% csrf_token %}
+                <input type="hidden" name="acao" value="senha">
+                {% for field in senha_form %}
+                <div class="form-row">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}<small class="help">{{ field.help_text|safe }}</small>{% endif %}
+                    {% if field.errors %}<div class="field-error">{{ field.errors|join:" " }}</div>{% endif %}
+                </div>
+                {% endfor %}
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Trocar senha</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

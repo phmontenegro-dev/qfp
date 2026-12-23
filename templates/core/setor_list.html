@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Setores{% endblock %}
+{% block crumbs %}Administração · Setores{% endblock %}
+
+{% block content %}
+<div class="action-bar">
+    <h1 class="page-title">Setores</h1>
+    <a href="{% url 'core:setor_create' %}" class="btn-primary">+ Novo setor</a>
+</div>
+
+<form method="get" class="filter-bar">
+    <input type="text" name="q" value="{{ q }}" placeholder="Buscar por nome...">
+    <button type="submit" class="btn-ghost">Filtrar</button>
+    {% if q %}<a href="{% url 'core:setor_list' %}" class="btn-ghost">Limpar</a>{% endif %}
+</form>
+
+<table class="qfp">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Gestor</th>
+            <th>Usuários</th>
+            <th style="width:120px">Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for setor in setores %}
+        <tr>
+            <td><strong>{{ setor.nome }}</strong></td>
+            <td>{{ setor.gestor|default:"-" }}</td>
+            <td>{{ setor.usuarios.count }}</td>
+            <td>
+                <a href="{% url 'core:setor_update' setor.pk %}">Editar</a> ·
+                <a href="{% url 'core:setor_delete' setor.pk %}" class="link-danger">Excluir</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="empty">Nenhum setor cadastrado.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% include "core/_paginator.html" %}
+{% endblock %}

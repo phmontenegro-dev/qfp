@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}QFP{% endblock %} — Quando Fica Pronto?</title>
+    <title>{% block title %}QFP{% endblock %} - Quando Fica Pronto?</title>
     <link rel="stylesheet" href="{% static 'css/qfp.css' %}">
     <script src="https://unpkg.com/htmx.org@2.0.3" defer></script>
     <script src="https://unpkg.com/alpinejs@3.14.1/dist/cdn.min.js" defer></script>
@@ -17,24 +17,27 @@
             <div class="brand-sub">Quando Fica Pronto?</div>
         </div>
         <nav class="nav">
-            <a href="{% url 'dashboard' %}" class="nav-item {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
+            <a href="{% url 'core:dashboard' %}" class="nav-item {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
             <a href="#" class="nav-item disabled">Solicitações <span class="tag">Fase 2</span></a>
             <a href="#" class="nav-item disabled">Projetos <span class="tag">Fase 3</span></a>
             <a href="#" class="nav-item disabled">Reuniões <span class="tag">Fase 4</span></a>
             <a href="#" class="nav-item disabled">Indicadores <span class="tag">Fase 5</span></a>
             {% if user.is_superuser or user.eh_admin %}
-            <div class="nav-section">Admin</div>
+            <div class="nav-section">Administração</div>
+            <a href="{% url 'core:usuario_list' %}" class="nav-item {% if 'usuario' in request.resolver_match.url_name %}active{% endif %}">Usuários</a>
+            <a href="{% url 'core:setor_list' %}" class="nav-item {% if 'setor' in request.resolver_match.url_name %}active{% endif %}">Setores</a>
             <a href="/admin/" class="nav-item">Django Admin</a>
             {% endif %}
         </nav>
         <div class="sidebar-foot">
             <div class="user-chip">
                 <div class="user-name">{{ user.get_full_name|default:user.email }}</div>
-                <div class="user-role">{{ user.get_papel_display|default:"—" }}</div>
+                <div class="user-role">{{ user.get_papel_display|default:"-" }}</div>
             </div>
+            <a href="{% url 'core:perfil' %}" class="btn-ghost" style="text-align:center">Meu perfil</a>
             <form method="post" action="{% url 'logout' %}">
                 {% csrf_token %}
-                <button type="submit" class="btn-ghost">Sair</button>
+                <button type="submit" class="btn-ghost" style="width:100%">Sair</button>
             </form>
         </div>
     </aside>
@@ -46,6 +49,15 @@
                 <span class="status-chip status-ok">v0.1.0</span>
             </div>
         </header>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message message-{{ message.tags|default:'info' }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
         <section class="content">
             {% block content %}{% endblock %}
         </section>
