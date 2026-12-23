@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Entrar — QFP</title>
+    <link rel="stylesheet" href="{% static 'css/qfp.css' %}">
+</head>
+<body class="login-page">
+<div class="login-box">
+    <div class="login-brand">
+        <div class="brand-mark big">QFP</div>
+        <div class="brand-sub">Quando Fica Pronto?</div>
+    </div>
+    <form method="post" class="login-form">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+        <div class="alert alert-error">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <label>E-mail
+            <input type="email" name="username" required autofocus>
+        </label>
+        <label>Senha
+            <input type="password" name="password" required>
+        </label>
+        <button type="submit" class="btn-primary">Entrar</button>
+    </form>
+    <div class="login-foot muted">v0.1.0 · Technocoat</div>
+</div>
+</body>
+</html>

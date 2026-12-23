@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}QFP{% endblock %} — Quando Fica Pronto?</title>
+    <link rel="stylesheet" href="{% static 'css/qfp.css' %}">
+    <script src="https://unpkg.com/htmx.org@2.0.3" defer></script>
+    <script src="https://unpkg.com/alpinejs@3.14.1/dist/cdn.min.js" defer></script>
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">QFP</div>
+            <div class="brand-sub">Quando Fica Pronto?</div>
+        </div>
+        <nav class="nav">
+            <a href="{% url 'dashboard' %}" class="nav-item {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
+            <a href="#" class="nav-item disabled">Solicitações <span class="tag">Fase 2</span></a>
+            <a href="#" class="nav-item disabled">Projetos <span class="tag">Fase 3</span></a>
+            <a href="#" class="nav-item disabled">Reuniões <span class="tag">Fase 4</span></a>
+            <a href="#" class="nav-item disabled">Indicadores <span class="tag">Fase 5</span></a>
+            {% if user.is_superuser or user.eh_admin %}
+            <div class="nav-section">Admin</div>
+            <a href="/admin/" class="nav-item">Django Admin</a>
+            {% endif %}
+        </nav>
+        <div class="sidebar-foot">
+            <div class="user-chip">
+                <div class="user-name">{{ user.get_full_name|default:user.email }}</div>
+                <div class="user-role">{{ user.get_papel_display|default:"—" }}</div>
+            </div>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn-ghost">Sair</button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div class="crumbs">{% block crumbs %}Dashboard{% endblock %}</div>
+            <div class="topbar-actions">
+                <span class="status-chip status-ok">v0.1.0</span>
+            </div>
+        </header>
+        <section class="content">
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+</div>
+</body>
+</html>

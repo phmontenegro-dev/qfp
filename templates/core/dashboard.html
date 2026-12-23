@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block crumbs %}Dashboard{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Visão geral</h1>
+<p class="muted">Placeholder da Fase 0 — as métricas serão ligadas na Fase 5.</p>
+
+<div class="kpi-grid">
+    {% for card in cards %}
+    <div class="kpi">
+        <div class="kpi-label">{{ card.titulo }}</div>
+        <div class="kpi-value">{{ card.valor }}</div>
+        <div class="kpi-sub">{{ card.sub }}</div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="panel">
+    <div class="panel-header">Próximos passos</div>
+    <div class="panel-body">
+        <ul class="plain">
+            <li>Fase 1: autenticação e cadastros (Usuário, Setor, RBAC).</li>
+            <li>Fase 2: solicitações e aprovações em cadeia.</li>
+            <li>Fase 3: projetos, documentos e etapas.</li>
+            <li>Fase 4: reuniões e notificações.</li>
+            <li>Fase 5: indicadores e dashboards.</li>
+            <li>Fase 6: polimento, deploy e hardening.</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
