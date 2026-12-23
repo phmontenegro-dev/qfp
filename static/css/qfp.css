@@ -1,6 +1,7 @@
 /* ============================================================
    QFP - Quando Fica Pronto?
    Paleta acinzentada, cantos vivos, inspiracao ProjectLibre
+   Tipografia Tahoma - visual retro corporativo (Windows XP / ERPs classicos)
    ============================================================ */
 
 :root {
@@ -19,8 +20,10 @@
     --status-warn:  #B08A2E;
     --status-error: #8E3B3B;
 
-    --font-sans: 'Inter', 'Segoe UI', Tahoma, Arial, sans-serif;
-    --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+    /* Sans-serif compacta classica: Tahoma primeiro, com fallbacks cross-platform */
+    --font-sans: Tahoma, Verdana, Geneva, 'DejaVu Sans', sans-serif;
+    --font-sans-alt: Verdana, Tahoma, Geneva, 'DejaVu Sans', sans-serif;
+    --font-mono: Consolas, 'Lucida Console', 'DejaVu Sans Mono', 'Courier New', monospace;
 }
 
 /* ------- Reset basico ------- */
@@ -37,7 +40,11 @@ html, body {
 a { color: var(--accent-steel); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-h1, h2, h3, h4 { font-weight: 600; color: var(--gray-900); }
+h1, h2, h3, h4 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    color: var(--gray-900);
+}
 
 ul.plain { list-style: none; padding: 0; }
 ul.plain li { padding: 4px 0; border-bottom: 1px solid var(--gray-200); }
@@ -65,9 +72,18 @@ ul.plain li:last-child { border-bottom: 0; }
     padding: 14px 16px;
     border-bottom: 1px solid var(--gray-700);
 }
-.brand-mark { font-size: 18px; font-weight: 600; letter-spacing: 0.5px; }
-.brand-mark.big { font-size: 36px; letter-spacing: 1px; }
-.brand-sub { font-size: 10px; color: var(--gray-300); text-transform: uppercase; letter-spacing: 1px; }
+.brand-mark {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+.brand-mark.big { font-size: 36px; letter-spacing: 3px; }
+.brand-sub {
+    font-size: 10px;
+    color: var(--gray-300);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
 
 .nav { flex: 1; padding: 8px 0; }
 .nav-item {
@@ -93,6 +109,7 @@ ul.plain li:last-child { border-bottom: 0; }
 }
 
 .tag {
+    font-family: var(--font-mono);
     background: var(--gray-700);
     color: var(--gray-300);
     font-size: 9px;
@@ -111,7 +128,7 @@ ul.plain li:last-child { border-bottom: 0; }
 }
 
 .user-chip { font-size: 11px; }
-.user-name { font-weight: 600; color: var(--gray-100); }
+.user-name { font-weight: 700; color: var(--gray-100); }
 .user-role { color: var(--gray-300); }
 
 /* ------- Topbar e main ------- */
@@ -127,7 +144,12 @@ ul.plain li:last-child { border-bottom: 0; }
     height: 42px;
 }
 
-.crumbs { font-size: 11px; color: var(--gray-700); text-transform: uppercase; letter-spacing: 0.5px; }
+.crumbs {
+    font-size: 11px;
+    color: var(--gray-700);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
 
 .content { padding: 20px; }
 
@@ -145,8 +167,19 @@ ul.plain li:last-child { border-bottom: 0; }
     border: 1px solid var(--gray-300);
     padding: 12px 14px;
 }
-.kpi-label { font-size: 10px; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.5px; }
-.kpi-value { font-family: var(--font-mono); font-size: 22px; font-weight: 600; margin-top: 6px; color: var(--gray-900); }
+.kpi-label {
+    font-size: 10px;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.kpi-value {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 6px;
+    color: var(--gray-900);
+}
 .kpi-sub { font-size: 10px; color: var(--gray-500); margin-top: 2px; }
 
 /* ------- Panels / cards ------- */
@@ -158,10 +191,11 @@ ul.plain li:last-child { border-bottom: 0; }
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    font-weight: 700;
 }
 .panel-body { padding: 12px 14px; }
 
-/* ------- Tabelas densas (base p/ fases) ------- */
+/* ------- Tabelas densas ------- */
 table.qfp {
     width: 100%;
     border-collapse: collapse;
@@ -177,6 +211,7 @@ table.qfp th {
     text-transform: uppercase;
     font-size: 10px;
     letter-spacing: 0.5px;
+    font-weight: 700;
 }
 table.qfp td {
     padding: 5px 8px;
@@ -195,6 +230,7 @@ table.qfp tbody tr:nth-child(even) td { background: var(--gray-50); }
     cursor: pointer;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    font-weight: 700;
 }
 .btn-primary:hover { background: var(--accent-steel-hover); }
 .btn-ghost {
@@ -206,12 +242,13 @@ table.qfp tbody tr:nth-child(even) td { background: var(--gray-50); }
 
 /* ------- Chips de status ------- */
 .status-chip {
+    font-family: var(--font-mono);
     font-size: 10px;
     padding: 2px 6px;
-    text-transform: uppercase;
     letter-spacing: 0.5px;
     border: 1px solid;
     background: #FFF;
+    text-transform: uppercase;
 }
 .status-ok    { color: var(--status-ok);    border-color: var(--status-ok); }
 .status-warn  { color: var(--status-warn);  border-color: var(--status-warn); }
@@ -241,6 +278,7 @@ table.qfp tbody tr:nth-child(even) td { background: var(--gray-50); }
     text-transform: uppercase;
     letter-spacing: 0.5px;
     margin-bottom: 10px;
+    font-weight: 700;
 }
 .login-form input {
     display: block;
@@ -253,8 +291,13 @@ table.qfp tbody tr:nth-child(even) td { background: var(--gray-50); }
     background: #FFF;
 }
 .login-form input:focus { outline: 2px solid var(--accent-steel); outline-offset: -2px; }
-.login-form .btn-primary { width: 100%; margin-top: 8px; padding: 8px; }
-.login-foot { text-align: center; margin-top: 14px; }
+.login-form .btn-primary { width: 100%; margin-top: 8px; padding: 8px; font-size: 12px; }
+.login-foot {
+    text-align: center;
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+}
 
 .alert { padding: 8px 10px; margin-bottom: 12px; font-size: 11px; border: 1px solid; }
 .alert-error { background: #F9ECEC; color: var(--status-error); border-color: var(--status-error); }
